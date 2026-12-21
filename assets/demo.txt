@@ -1,0 +1,46 @@
+Product Motion
+Exploded views in Blender
+
+If you modeled every part, why only show the outside?
+
+Let's make an exploded view in Blender, with Product Motion.
+
+This dial starts as ten separate objects.
+
+Press A to select all ten.
+
+In the sidebar, open Product Motion, and click Build animation.
+
+It creates a separate scene, so your original stays untouched.
+
+Scrub the timeline.
+
+The pieces spread out, then snap back into place.
+
+Choose Stack to see how the layers fit.
+
+Drag Separation to give them more room.
+
+Arc fans the pieces out.
+
+Atlas gives each part its own space.
+
+Under Look, turn on Part labels to see their names.
+
+See that circuit board?
+
+Go to Parts, select the board, and click Film selection.
+
+Now the camera moves in for a close-up.
+
+You can edit the timing with Blender's own keyframes.
+
+I'll move the dial's opening keys twelve frames later.
+
+Here's Stack again, with seven parts in a camera lens.
+
+And six in a key switch.
+
+Even the spring! Product Motion for Blender.
+
+What would you take apart?

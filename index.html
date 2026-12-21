@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c141b">
+  <meta name="description" content="Explore editable exploded views in Blender. Scrub three real Product Motion shots, compare nine layouts and inspect individual components.">
+  <title>Product Motion · Exploded views in Blender</title>
+  <link rel="icon" type="image/svg+xml" href="assets/motion.svg">
+  <link rel="preload" as="image" href="assets/pulse/stack/open.webp" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="panels.css">
+  <link rel="stylesheet" href="fit.css">
+  <noscript><style>
+    #studio .mast-links,#studio .models,#studio button,#dragHint,#studio .transport,#studio .layouts{display:none}
+    #studio .monitor{inset:5% 0;cursor:auto}
+    #studio noscript{display:block;text-align:center;line-height:1.55;font-size:15px;color:var(--grey);padding:22px var(--edge) 42px}
+    #studio noscript a{display:inline-block;font-weight:620}
+  </style></noscript>
+  <script defer src="assets/shots.js"></script>
+  <script defer src="studio.js"></script>
+  <script defer src="guide.js"></script>
+</head>
+<body>
+<main id="studio" aria-label="Product Motion interactive presentation">
+  <header class="mast">
+    <div class="identity">
+      <img width="34" height="34" src="assets/motion.svg" alt="">
+      <span>Product Motion</span>
+      <button class="icon-only info" id="about" title="Features and compatibility" aria-label="Features and compatibility" data-icon="info"></button>
+    </div>
+    <div class="mast-links">
+      <button id="guide" class="ghost" aria-label="Inside Blender, guided walkthrough"><span data-icon="cube"></span><span class="full">Inside Blender</span><span class="brief">Tour</span></button>
+      <button id="demo" class="solid" aria-label="Watch demo, 1 minute 2 seconds"><span data-icon="play"></span><span><span class="watch">Watch </span>demo</span><time datetime="PT61.6S">1:02</time></button>
+    </div>
+  </header>
+
+  <div id="showcase">
+    <div class="title-bar">
+      <div class="claim">
+        <h1>Pull it apart<span>.</span></h1>
+        <p>Make editable exploded views in Blender.</p>
+      </div>
+      <div id="models" class="models" role="group" aria-label="Choose a model">
+        <button data-model="pulse" aria-pressed="true"><img src="assets/pulse/thumb.webp" alt=""><span>Pulse 01</span></button>
+        <button data-model="optic" aria-pressed="false"><img src="assets/optic/thumb.webp" alt=""><span>Optic 35</span></button>
+        <button data-model="switch" aria-pressed="false"><img src="assets/switch/thumb.webp" alt=""><span>Key switch</span></button>
+      </div>
+    </div>
+
+    <section class="stage" id="stage" aria-label="Rendered animation">
+      <div class="field" aria-hidden="true"></div>
+      <div class="floor" aria-hidden="true"></div>
+      <div class="monitor" id="monitor">
+        <img class="first-shot" id="poster" src="assets/pulse/stack/open.webp" fetchpriority="high" alt="The ten components of the Pulse 01 audio dial in an exploded view." draggable="false">
+        <canvas id="frame" role="img" aria-label="Exploded view of Pulse 01" hidden></canvas>
+        <canvas id="glint" aria-hidden="true" hidden></canvas>
+        <div id="focusMark" class="focus-mark" hidden>
+          <svg aria-hidden="true"><path></path><circle r="3.2"></circle></svg>
+          <button id="pin" type="button"><span id="pinName">Audio PCB</span><span data-icon="plus"></span></button>
+        </div>
+        <div id="partHint" class="hover-name" hidden></div>
+      </div>
+      <div class="pending" id="pending" role="status" hidden>Preparing shot</div>
+      <div id="resourceError" class="resource-error" hidden><span>Motion couldn’t load.</span><button id="retry">Retry</button></div>
+      <div id="dragHint" class="drag-hint" aria-hidden="true"><span data-icon="drag"></span><span>Drag to assemble</span></div>
+      <button id="parts" class="parts-link" aria-label="Browse close-ups of all 10 parts"><span data-icon="focus"></span><span>Close-ups</span><span id="partCount">10</span></button>
+    </section>
+
+    <div class="transport" role="group" aria-label="Animation playback">
+      <button id="play" class="play" data-icon="play" aria-label="Play animation" title="Play animation"></button>
+      <div class="rail">
+        <div class="scrubber" id="rail">
+          <div class="ruler" aria-hidden="true"></div>
+          <div class="track" aria-hidden="true"><div class="fill"></div><div class="grip"><i></i></div></div>
+          <input type="range" id="position" min="0" max="53" value="53" step="1" aria-label="Assembly position" aria-valuetext="Exploded">
+        </div>
+        <div class="endpoints">
+          <button id="together" title="Move to assembled position">Assembled</button>
+          <button id="apart" title="Move to exploded position">Exploded</button>
+        </div>
+      </div>
+      <div class="sound-speed">
+        <button id="speed" class="speed" aria-label="Playback speed, 1 times" title="Change playback speed">1×</button>
+        <button id="sound" class="icon-only" aria-label="Interface sounds" aria-pressed="false" title="Turn on interface sounds" data-icon="muted"></button>
+      </div>
+    </div>
+
+    <div class="layouts">
+      <div class="layout-info">
+        <h2>Layout</h2>
+        <p id="layoutNote">Separate the layers along one axis.</p>
+        <button id="allLayouts" aria-label="Compare all nine layouts"><span data-icon="grid"></span>All 9</button>
+      </div>
+      <div class="layout-strip" role="group" aria-label="Choose a layout" id="layoutStrip"></div>
+    </div>
+  </div>
+  <div class="sr" id="live" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript><p>Enable JavaScript for the interactive shots or <a href="assets/demo.mp4" target="_blank" rel="noopener">watch the narrated Blender demo</a>.</p></noscript>
+</main>
+
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="sheet">
+    <header class="sheet-header">
+      <span class="eyebrow" id="context"></span>
+      <button type="button" class="secondary" id="transcript" hidden aria-controls="reading" aria-expanded="false">Transcript</button>
+      <button id="close" aria-label="Close and return to shot" title="Close" class="icon-only" data-icon="x"></button>
+    </header>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</dialog>
+
+<template id="compareView">
+  <div class="comparison-tools">
+    <div>
+      <h2 id="modalTitle">Compare layouts<span>.</span></h2>
+      <p class="deck" id="compareHelp">Scrub all nine, then choose a shot.</p>
+    </div>
+    <div class="sync-tools">
+      <button id="playGroup" type="button" class="play" data-icon="play" aria-label="Play all nine layouts" title="Play all nine layouts"></button>
+      <input id="groupTime" type="range" class="detail-range" min="0" max="26" value="26" aria-label="Assembly position across all nine layouts">
+    </div>
+  </div>
+  <div class="compare" id="compareGrid" role="group" aria-label="All layouts"></div>
+</template>
+<template id="partsView">
+  <div class="part-title">
+    <h2 id="modalTitle"></h2>
+    <div class="count-step">
+      <button class="icon-only" id="previousPart" data-icon="prev" aria-label="Previous part"></button>
+      <span id="partIndex"></span>
+      <button class="icon-only" id="nextPart" data-icon="next" aria-label="Next part"></button>
+    </div>
+  </div>
+  <p class="deck">In Blender, <b>Film selection</b> gives a chosen part its own camera close-up.</p>
+  <div id="magnify" class="magnify">
+    <div class="floor"></div>
+    <img id="macro" draggable="false" alt="">
+    <div id="glass" aria-hidden="true" hidden></div>
+    <button id="zoom" class="zoom-button" aria-label="Magnifier" aria-pressed="false"><span data-icon="zoom"></span><span>Magnify</span></button>
+  </div>
+  <div id="lineup" class="lineup" role="group" aria-label="Choose a part"></div>
+</template>
+<template id="movieView">
+  <h2 id="modalTitle" class="sr">Product Motion demonstration</h2>
+  <div class="projection">
+    <video id="film" playsinline controls preload="none" aria-label="Product Motion demo with narration and on-screen captions"></video>
+    <p id="filmNotice" hidden>Use the video’s play button to start.</p>
+  </div>
+  <div class="chapters" id="chapters" role="group" aria-label="Jump to a chapter"></div>
+  <p class="media-fallback" hidden>Playback unavailable. <a href="assets/demo.mp4" target="_blank" rel="noopener">Open the widescreen MP4</a> or <button id="openTranscript">read the transcript</button>.</p>
+  <section id="reading" hidden aria-label="Demo transcript">
+    <h2>Demo transcript<span>.</span></h2>
+    <p class="deck">Choose a time to play that part of the video.</p>
+    <ol>
+      <li><p>If you modeled every part, why only show the outside? Let's make an exploded view in Blender, with Product Motion. This dial starts as ten separate objects. Press A to select all ten.</p></li>
+      <li><p>In the sidebar, open Product Motion, and click Build animation. It creates a separate scene, so your original stays untouched. Scrub the timeline. The pieces spread out, then snap back into place.</p></li>
+      <li><p>Choose Stack to see how the layers fit. Drag Separation to give them more room. Arc fans the pieces out. Atlas gives each part its own space.</p></li>
+      <li><p>Under Look, turn on Part labels to see their names.</p></li>
+      <li><p>See that circuit board? Go to Parts, select the board, and click Film selection. Now the camera moves in for a close-up.</p></li>
+      <li><p>You can edit the timing with Blender's own keyframes. I'll move the dial's opening keys twelve frames later.</p></li>
+      <li><p>Here's Stack again, with seven parts in a camera lens. And six in a key switch. Even the spring! Product Motion for Blender. What would you take apart?</p></li>
+    </ol>
+  </section>
+</template>
+<template id="aboutView">
+  <h2 id="modalTitle">Product Motion<span>.</span></h2>
+  <p class="deck">An add-on for Blender 4.5 and newer.</p>
+  <div class="facts">
+    <details open>
+      <summary>What do I get when I build a shot?</summary>
+      <p>Product Motion copies your selected meshes at the current frame into a separate scene, with an orthographic camera, studio lights and editable Blender keyframes. Your source assembly stays in place.</p>
+      <p>Choose from six presets and nine layouts. Animate disassembly, assembly, a return loop, a part tour, a product film or an assembled turntable. Save a copy before hand-editing keys. Rebuilding replaces generated curves.</p>
+    </details>
+    <details>
+      <summary>Will it work with my model?</summary>
+      <p>Separate mesh objects work best. Auto can look for disconnected pieces in one mesh. Use a turntable for a continuous solid, or split it into parts first.</p>
+      <p>Open a .blend file or import GLB, glTF, OBJ, STL, PLY, FBX or USD files. STEP and STP need a separate optional Windows x64 reader for Blender’s bundled Python 3.11 or 3.13. Check tight assemblies by eye. Sampled visibility and contact checks can miss intersections.</p>
+    </details>
+    <details>
+      <summary>What can I change?</summary>
+      <p>Set the timing, stagger, easing and separation. Anchor a base, spin fasteners, group parts, pin an endpoint or film a selection. Keep your materials or try a finish, add labels and choose your lighting and background.</p>
+      <p>Frame for 16:9, 9:16, 1:1 or 4:5, or use the source format. Reserve space for titles or a logo.</p>
+    </details>
+    <details>
+      <summary>How do I render or share the result?</summary>
+      <p>New shots use Cycles. You can switch to EEVEE in Blender. Reflections and lighting may differ. Export a self-contained HTML review, an illustrated HTML index or a CSV parts list.</p>
+      <p>The HTML review embeds extractable geometry and uses simplified materials. This presentation uses rendered images instead.</p>
+    </details>
+    <details>
+      <summary>How were these examples made?</summary>
+      <p>The animations and close-ups were made with Product Motion 0.13.0 in Blender 5.3.1. The Stack shots use the demo’s directed cameras. Pulse uses pinned endpoints. Some examples use custom lighting, part directions or magnification.</p>
+      <p>The player, magnifier, sound effects and guided captures are features of this web presentation. The extension runs in Blender. Tested on Windows x64 with Blender 4.5.3, 5.1.2, 5.2.1 and 5.3.1.</p>
+    </details>
+  </div>
+  <div class="fact-links"><button class="secondary" data-go="guide">Inside Blender</button><button class="solid" data-go="movie"><span data-icon="play"></span>Watch demo</button></div>
+</template>
+<template id="guideView">
+  <div id="steps" class="steps" role="group" aria-label="Walkthrough steps"></div>
+  <div class="lesson">
+    <h2 id="modalTitle"></h2>
+    <p class="deck" id="lessonNote"></p>
+    <div class="capture" id="capture"></div>
+    <div class="lesson-actions">
+      <button id="chapter" class="ghost"><span data-icon="play"></span>See in demo</button>
+      <button id="advance" class="solid"><span></span><span data-icon="next"></span></button>
+    </div>
+  </div>
+</template>
+</body>
+</html>
