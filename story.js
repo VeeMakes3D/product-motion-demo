@@ -222,7 +222,16 @@ function setDetail(key){
 target.onclick=()=>setDetail('spring');
 for(const b of $$('[data-detail]'))b.onclick=()=>setDetail(b.dataset.detail);
 
+// A few views of one offline review. The public site never includes the meshes.
+const reviews=$$('[data-review]'),captures=$$('#reviewShots img');
+for(const button of reviews)button.addEventListener('click',()=>{
+  const i=Number(button.dataset.review);
+  captures.forEach((pic,index)=>{pic.hidden=index!==i});
+  reviews.forEach((other,index)=>other.setAttribute('aria-pressed',String(index===i)));
+});
+
 // Each combination has its own render. Do not crop the widescreen result to fit.
+const rolls={wide:'−66°',tall:'−18°',square:'−43°',poster:'−34°'};
 const looks={model:'Model on Slate',studio:'Studio on Slate',print:'Print on Mist',carbon:'Carbon on Sand',signal:'Signal on Ink'};
 const sizes={wide:'16:9 widescreen',tall:'9:16 vertical',square:'1:1 square',poster:'4:5 portrait'};
 const source=$('#lookImage'),caption=$('#lookLabel'),note=$('#lookError');
@@ -242,7 +251,7 @@ async function preview(){
     if(id!==generation)return;
     if(source.src!==test.src||!source.naturalWidth)source.src=test.src;
     source.alt='Pulse 01 exploded view. '+name+'.';
-    caption.textContent=name;
+    caption.textContent=name+' · '+rolls[ratio];
   }catch{
     if(id!==generation)return;
     note.hidden=false;

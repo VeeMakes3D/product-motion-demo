@@ -112,7 +112,6 @@
 </nav>
 <div class="product-info">
   <section id="workflow" class="chapter light" aria-labelledby="how-heading">
-    <div class="section-tag">01 <i></i> Inside Blender</div>
     <h2 id="how-heading">From ten meshes to an exploded view<span>.</span></h2>
     <p class="lead">See the orange dial above? We built it from ten objects in Blender. Product Motion takes the parts you've already modelled and turns them into an editable exploded view, assembly animation or close-up tour.</p>
     <figure class="screen-take">
@@ -153,7 +152,6 @@
     </div>
   </section>
   <section id="motion" class="chapter" aria-labelledby="preset-heading">
-    <div class="section-tag">02 <i></i> Direction presets</div>
     <h2 id="preset-heading">Pick a starting shot<span>.</span></h2>
     <p class="lead">Each of the six presets gives you a starting point for the layout, timing and camera. Play a clip to see how it moves. You can change the settings once you've picked a preset.</p>
     <div class="film-grid">
@@ -234,9 +232,8 @@
     </div>
   </section>
   <section id="detail" class="chapter" aria-labelledby="detail-heading">
-    <div class="section-tag">03 <i></i> Part controls</div>
     <h2 id="detail-heading">Even the spring gets a close-up<span>.</span></h2>
-    <p class="lead">That's part 03 in the top right. Tap it to see the close-up. In Blender, you get that shot by selecting the spring and clicking <b>Film selection</b>.</p>
+    <p class="lead">Tap part 03 in the top right to see the return spring on its own.</p>
     <figure class="part-demo">
       <div class="board-view">
         <img id="detailImage" src="assets/story/board.webp" width="1824" height="1026" loading="lazy" decoding="async" alt="Numbered parts of a key switch. The return spring is number 03, in the upper right.">
@@ -250,6 +247,25 @@
         <span id="detailNote" aria-live="polite">Key switch &nbsp;/&nbsp; 6 parts</span>
       </figcaption>
     </figure>
+    <div class="selection-move">
+      <div>
+        <h3>Follow one part into a close-up</h3>
+        <p>Select a part in the new scene, then choose <b>Parts → Film selection</b>. Press <b>Play</b> to see the camera move in, change angle and settle on the detail.</p>
+        <p>Watch it pick out the circuit board in Pulse 01. The move takes two seconds by default.</p>
+      </div>
+      <figure class="screen-take">
+      <div class="clip" data-clip="selection">
+          <img loading="lazy" decoding="async" src="assets/story/selection.webp" alt="The Pulse 01 circuit board in a close-up rendered from the generated Blender camera.">
+          <video playsinline muted preload="none" aria-hidden="true" hidden></video>
+          <button type="button" data-label="the Film selection camera move" aria-label="Play the Film selection camera move">
+            <span class="clip-control" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path class="start-icon" d="M3 2a1 1 0 0 1 1.54-.84l9 6a1 1 0 0 1 0 1.68l-9 6A1 1 0 0 1 3 14z"/><path class="pause-icon" d="M3 2h3.8v12H3zm6.2 0H13v12H9.2z"/></svg></span>
+            <span class="run-time" aria-hidden="true">0:05.5</span>
+          </button>
+          <div class="clip-meter" aria-hidden="true"></div>
+          <span class="clip-error" role="status" hidden>Can't play this clip. <a href="assets/story/selection.mp4" target="_blank" rel="noopener">Open MP4</a></span>
+        </div>
+      </figure>
+    </div>
     <div class="edit-copy">
       <div>
         <h3>Let the screws go first</h3>
@@ -268,15 +284,14 @@
     </aside>
   </section>
   <section id="looks" class="chapter light" aria-labelledby="looks-heading">
-    <div class="section-tag">04 <i></i> Finish &amp; framing</div>
     <h2 id="looks-heading">What if the client wants it vertical?</h2>
-    <p class="lead">Here's the dial in four formats. Keep your own materials or try a different finish. We've paired each finish with a backdrop and tilted the camera to suit each frame.</p>
+    <p class="lead">Try the same dial in four formats. Choose a finish, then switch the frame to see how the parts fit.</p>
     <figure class="look-test">
       <div class="look-frame">
         <img id="lookImage" src="assets/story/finish-model-wide.webp" alt="Exploded Pulse 01 with its original materials on a slate backdrop in 16:9." loading="lazy" decoding="async">
         <span id="lookError" hidden role="status">Preview unavailable. <button class="text-link" id="reloadLook">Retry</button></span>
       </div>
-      <figcaption id="lookLabel" aria-live="polite">Model on Slate · 16:9 widescreen</figcaption>
+      <figcaption id="lookLabel" aria-live="polite">Model on Slate · 16:9 widescreen · −66°</figcaption>
       <div class="swatches" role="group" aria-label="Choose a finish">
         <button data-finish="model" aria-pressed="true"><i aria-hidden="true"></i>Model</button>
         <button data-finish="studio" aria-pressed="false"><i aria-hidden="true"></i>Studio</button>
@@ -293,8 +308,8 @@
     </figure>
     <div class="edit-copy">
       <div>
-        <h3>Leave room for a title</h3>
-        <p>Reserve space for a logo or text. Use linear framing for a smooth camera move, or hold a wide shot while the parts move.</p>
+        <h3>Tilt the stack</h3>
+        <p>Set <b>Shot → Rotation</b> to <b>−66°</b> for the tilt in the wide Stack shot. That rolls the camera while the parts stay in place. You can also leave room for a title or logo.</p>
       </div>
       <div>
         <h3>Catch the light</h3>
@@ -303,56 +318,66 @@
     </div>
   </section>
   <section id="exports" class="chapter" aria-labelledby="export-heading">
-    <div class="section-tag">05 <i></i> Render &amp; share</div>
     <h2 id="export-heading">What can you send a client?</h2>
-    <p class="lead">Render your still or animation in Blender. If someone needs to check how it all fits together, you can also send them a review they can open in a browser.</p>
+    <p class="lead">Send a single HTML file. Your client can play the animation, orbit the model and isolate a part in their browser, even offline.</p>
+    <figure class="part-demo handoff-demo">
+      <figcaption>
+        <div class="choice" role="group" aria-label="Preview the exported HTML review">
+          <button type="button" data-review="0" aria-controls="reviewShots" aria-pressed="true">All parts</button>
+          <button type="button" data-review="1" aria-controls="reviewShots" aria-pressed="false">Isolate PCB</button>
+          <button type="button" data-review="2" aria-controls="reviewShots" aria-pressed="false">Close-up</button>
+        </div>
+        <span>Preview the exported file</span>
+      </figcaption>
+      <div class="review-shots" id="reviewShots">
+        <img loading="lazy" decoding="async" width="1152" height="702" src="assets/handoff/review.webp" alt="All ten Pulse 01 parts in the exported review, with the part list and timeline.">
+        <img loading="lazy" decoding="async" width="1152" height="702" src="assets/handoff/isolate.webp" alt="The Audio PCB isolated in the review. The other nine parts are hidden." hidden>
+        <img loading="lazy" decoding="async" width="1152" height="702" src="assets/handoff/detail.webp" alt="The exported close-up chapter with the Audio PCB filling the view." hidden>
+      </div>
+    </figure>
+    <p class="export-path">After <b>Build animation</b>, click <b>Export</b> in the floating panel. Choose a format and save the file. Or press <b>N</b> in the 3D Viewport and open <b>Product Motion → Client handoff</b>.</p>
     <div class="deliverables">
       <div>
-        <div class="sample web-sample" aria-hidden="true">
-          <img loading="lazy" src="assets/pulse/spread/small.webp" alt="">
-          <i></i>
+        <div class="sample export-sample" aria-hidden="true">
+          <img loading="lazy" decoding="async" width="324" height="246" src="assets/handoff/export.webp" alt="">
         </div>
-        <h3>Interactive HTML review</h3>
-        <p>They can orbit the model and scrub the motion offline. The review uses simplified materials. Anyone with the file can extract your geometry, so share it only when that's OK.</p>
+        <h3>Interactive HTML</h3>
+        <p>Open the file in a browser with WebGL 2. The viewer uses simplified materials. The file includes extractable geometry, so only send it to clients who can have the model.</p>
       </div>
       <div>
         <div class="sample index-sample" aria-hidden="true">
-          <span><img loading="lazy" src="assets/pulse/parts/4-s.webp" alt="">Audio PCB</span>
-          <span><img loading="lazy" src="assets/pulse/parts/5-s.webp" alt="">Chassis</span>
-          <span><img loading="lazy" src="assets/pulse/parts/0-s.webp" alt="">Dial</span>
+          <img loading="lazy" decoding="async" width="860" height="398" src="assets/handoff/index.webp" alt="">
         </div>
-        <h3>Illustrated parts index</h3>
-        <p>Which ring did you mean? Send a printable HTML index so your client can match each name to a picture of the part.</p>
+        <h3>Illustrated index</h3>
+        <p>Which ring did they mean? Each part gets a drawing, a name and a number. Open the HTML file to print the index or tick off parts as you review them.</p>
       </div>
       <div>
         <div class="sample csv-sample" aria-hidden="true">
           <div><b>ID</b><b>Name</b><b>Source</b><span>1</span><span>Audio PCB</span><span>Audio PCB</span><span>2</span><span>Chassis</span><span>Chassis</span><span>3</span><span>Dial</span><span>Dial</span></div>
         </div>
-        <h3>CSV parts list</h3>
-        <p>Open the list in a spreadsheet to check part names, source objects, dimensions and which parts appear in the tour.</p>
+        <h3>Parts CSV</h3>
+        <p>Check names, source objects, modules and roles in a spreadsheet. The dimensions are approximate and depend on your model's scale.</p>
       </div>
     </div>
-    <p class="credits">These are export illustrations. The interactive viewer at the top uses renders from Blender.</p>
   </section>
   <section id="specs" class="chapter" aria-labelledby="spec-heading">
-    <div class="section-tag">06 <i></i> Compatibility</div>
     <h2 id="spec-heading">Will it work with my model?</h2>
     <p class="lead">For an exploded view, you'll need separable parts. Separate mesh objects work best. If you've joined several pieces into one mesh, <b>Auto</b> can look for disconnected geometry.</p>
     <p class="lead">A solid case with nothing inside? You can still use <b>Showcase</b> to spin it. Product Motion can't invent the parts you haven't modelled.</p>
     <table class="spec-table">
       <caption class="sr">Product Motion specifications and compatibility</caption>
       <tbody>
-        <tr><th scope="row">Product Motion</th><td>0.13.0</td></tr>
+        <tr><th scope="row">Product Motion</th><td>0.14.0</td></tr>
         <tr><th scope="row">Minimum Blender version</th><td>4.5.0</td></tr>
         <tr><th scope="row">Blender versions tested on Windows x64</th><td>4.5.3 LTS, 5.1.2, 5.2.1 LTS and 5.3.1</td></tr>
-        <tr><th scope="row">Tested platforms</th><td>Windows x64 and macOS on Apple silicon</td></tr>
+        <tr><th scope="row">Tested platforms</th><td>Windows x64 (0.14.0) and macOS on Apple silicon (0.13.0)</td></tr>
         <tr><th scope="row">Rendering</th><td>New scenes use Cycles. You can switch to EEVEE in Blender. Lighting and reflections may look different.</td></tr>
         <tr><th scope="row">Import formats</th><td>GLB, glTF, OBJ, STL, PLY, FBX, USD, USDA, USDC and USDZ</td></tr>
         <tr><th scope="row">Optional CAD import</th><td>STEP and STP require a separate Windows x64 reader for Blender's bundled Python 3.11 or 3.13.</td></tr>
         <tr><th scope="row">Licence</th><td>GPL-3.0-or-later</td></tr>
       </tbody>
     </table>
-    <p class="credits">We made the examples here with Product Motion 0.13.0 in Blender 5.3.1. Some shots use custom lighting, camera angles, pinned endpoints or enlarged details.</p>
+    <p class="credits">The circuit board move and export previews use Product Motion 0.14.0. We recorded the original walkthrough and demo with 0.13.0. Some shots use custom lighting, camera angles, pinned endpoints or enlarged details.</p>
     <footer class="end-mark">
       <span><img width="26" height="26" src="assets/motion.svg" alt="">Product Motion</span>
       <a href="#studio">Back to the models <span aria-hidden="true">↑</span></a>
@@ -447,12 +472,12 @@
     <details>
       <summary>How do I render or share the result?</summary>
       <p>New shots use Cycles. You can switch to EEVEE in Blender. Reflections and lighting may differ. Export a self-contained HTML review, an illustrated HTML index or a CSV parts list.</p>
-      <p>The HTML review embeds extractable geometry and uses simplified materials. This presentation uses rendered images instead.</p>
+      <p>In the generated scene, choose Export → Interactive HTML. The review contains extractable geometry and uses simplified materials. The preview here uses screenshots.</p>
     </details>
     <details>
       <summary>How were these examples made?</summary>
-      <p>The animations and close-ups were made with Product Motion 0.13.0 in Blender 5.3.1. The Stack shots use the demo’s directed cameras. Pulse uses pinned endpoints. Some examples use custom lighting, part directions or magnification.</p>
-      <p>The player, magnifier, sound effects and guided captures belong to this web page. The extension runs in Blender. We tested Blender 4.5.3, 5.1.2, 5.2.1 and 5.3.1 on Windows x64. We also tested Product Motion on a Mac with Apple silicon.</p>
+      <p>The original demo and walkthrough use 0.13.0 in Blender 5.3.1. The circuit board move and export previews use 0.14.0. The Stack examples use directed cameras and pinned endpoints. Some shots use custom lighting or enlarged details.</p>
+      <p>The player, magnifier, sound effects and guided captures belong to this web page. The extension runs in Blender. We tested Blender 4.5.3, 5.1.2, 5.2.1 and 5.3.1 on Windows x64. We also tested 0.13.0 on a Mac with Apple silicon.</p>
     </details>
   </div>
   <div class="fact-links"><button class="secondary" data-go="guide">Inside Blender</button><button class="solid" data-go="movie"><span data-icon="play"></span>Watch demo</button></div>
