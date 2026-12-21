@@ -272,7 +272,7 @@ function paintMark(){
     mark.hidden=true;return;
   }
   const {w,h}=geometry;
-  if(h<170||w<280){mark.hidden=true;return}
+  if(h<170||w<258){mark.hidden=true;return}
   const [x,y]=geometry.forward(target.x,target.y);
   const isPhone=w<520;
   $('#pinName').textContent=shots[model].parts[idx];
@@ -545,12 +545,17 @@ $('#demo').onclick=()=>show('movie',0);
 $('#parts').onclick=()=>show('parts',products[current.model].hero);
 pin.onclick=()=>show('parts',products[current.model].hero);
 $('#allLayouts').onclick=()=>show('compare');
+$$('[data-present]').forEach(b=>b.onclick=()=>{
+  b.focus({preventScroll:true});
+  show(b.dataset.present,Number(b.dataset.step||0));
+});
 
 let closeLayer=()=>{},shown='',lastControl=null,keyboard=null;
 function dismiss(){
   if(!modal.open)return;
   closeLayer();closeLayer=()=>{};keyboard=null;
   modal.close();
+  document.documentElement.classList.remove('reading-panel');
   $('#sheetBody').replaceChildren();
   modal.removeAttribute('data-view');
   if(lastControl?.isConnected)lastControl.focus({preventScroll:true});
@@ -567,16 +572,24 @@ function show(which,arg){
   modal.dataset.view=which;
   $('#context').textContent=({
     parts:products[model].name+'  /  Close-ups',compare:products[model].name+'  /  Layouts',
-    guide:'Inside Blender  /  Pulse 01',movie:'Product Motion  /  Demo',about:'Features & compatibility'
+    guide:'Inside Blender  /  Pulse 01',movie:'Product Motion  /  Demo',about:'Features & compatibility',reel:'Direction presets'
   })[which];
   const content=$('#sheetBody');content.replaceChildren($('#'+which+'View').content.cloneNode(true));
   paintIcons(content);
-  if(!modal.open)modal.showModal();
+  if(!modal.open){
+    document.dispatchEvent(new Event('studio-open'));
+    document.documentElement.classList.add('reading-panel');
+    modal.showModal();
+  }
   $('#close').focus({preventScroll:true});content.scrollTop=0;
   if(which==='compare'){
     compareView(model);
   }else if(which==='parts')partsView(model,arg);
   else if(which==='movie')movieView(arg);
+  else if(which==='reel'){
+    const reels=window.PMReels(arg,setIcon);
+    closeLayer=reels.close;keyboard=reels.key;
+  }
   else if(which==='guide'){
     const guide=window.PMGuide({$, $$, icon, show, dismiss, click, say, reduced,loadImage},arg);
     closeLayer=guide.close;keyboard=guide.key;
@@ -596,7 +609,14 @@ function compareView(model){
     b.innerHTML='<img alt="" src="'+base+'small.webp"><canvas hidden aria-hidden="true" width="288" height="162"></canvas><span>'+name+'</span>';
     b.onclick=()=>{
       const seek=used&&!failed?Math.round(rail.valueAsNumber*range/26):null;
-      dismiss();if(current.layout!==key||seek!==null)switchTo(model,key,seek);
+      const returnToStage=!!lastControl?.closest('.product-info');
+      dismiss();
+      if(returnToStage){
+        window.scrollTo(0,0);
+        $('#allLayouts').focus({preventScroll:true});
+      }
+      if(current.layout!==key||seek!==null)switchTo(model,key,seek);
+      else if(returnToStage)edge(range);
     };
     grid.append(b);
     const el=$('canvas',b);
@@ -638,7 +658,7 @@ function compareView(model){
   }
   function step(now){
     if(!live||!playing)return;
-    if(document.hidden||!inView){pause();return}
+    if(document.hidden){pause();return}
     if(strips&&now>=hold){
       head=clamp(head+direction*Math.min(72,now-(lastTick||now))*26/1610,0,26);
       if((head===0&&direction<0)||(head===26&&direction>0)){
@@ -815,6 +835,7 @@ function movieView(at=0){
 document.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey||e.defaultPrevented)return;
   if(modal.open){if(keyboard)keyboard(e);return}
+  if(e.target===document.body ? (!inView||window.scrollY>20) : !e.target.closest?.('#studio'))return;
   if(e.target instanceof HTMLInputElement)return;
   if(e.code==='Space'&&!e.target.closest?.('button')){e.preventDefault();play.click()}
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
@@ -832,14 +853,14 @@ document.addEventListener('keydown',e=>{
 });
 function visibility(){
   if(document.hidden||!inView){
-    stop();$('#film')?.pause();
+    stop();if(document.hidden){$('#film')?.pause();$('#reelFilm')?.pause()}
   }else preload(current);
 }
 document.addEventListener('visibilitychange',visibility);
 if('IntersectionObserver'in window)new IntersectionObserver(entries=>{
   inView=entries.some(x=>x.isIntersecting);visibility();
 },{threshold:0}).observe($('#studio'));
-window.addEventListener('pagehide',()=>{stop();$('#film')?.pause()});
+window.addEventListener('pagehide',()=>{stop();$('#film')?.pause();$('#reelFilm')?.pause()});
 reduced.addEventListener('change',()=>{if(reduced.matches)stop()});
 current=shot('pulse','stack');current.poster=firstShot;ui('pulse','stack');
 const before=current;
